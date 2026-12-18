@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura —iPhone 17 Pro</title>
+<style>
+  :root {
+    --bg-dark: #000;
+    --bg-light: #f5f5f7;
+    --text-light: #f5f5f7;
+    --text-dark: #1d1d1f;
+    --gray: #86868b;
+    --blue: #2997ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: center; align-items: center; gap: 40px;
+    height: 48px;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    font-size: 12px;
+  }
+  nav a { color: rgba(255,255,255,.8); text-decoration: none; transition: color .3s; }
+  nav a:hover { color: #fff; }
+  nav .logo { font-size: 17px; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background: radial-gradient(ellipse at 50% 20%, #1a1a2e 0%, #000 70%);
+  }
+  .hero h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700; letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 30%, #a0c4ff 70%, #bdb2ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { font-size: clamp(19px, 2.5vw, 28px); color: var(--gray); margin-top: 16px; font-weight: 500; }
+  .hero .links { margin-top: 28px; display: flex; gap: 32px; }
+  .hero .links a { color: var(--blue); text-decoration: none; font-size: 19px; }
+  .hero .links a:hover { text-decoration: underline; }
+  .hero .price { margin-top: 12px; color: var(--gray); font-size: 17px; }
+
+  .device {
+    margin-top: 60px;
+    width: min(320px, 70vw); aspect-ratio: 9/19;
+    border-radius: 48px;
+    background: linear-gradient(160deg, #2a2a2e, #0a0a0c 60%, #1c1c1f);
+    border: 2px solid #3a3a3c;
+    box-shadow: 0 40px 120px rgba(120,140,255,.15), inset 0 0 60px rgba(255,255,255,.03);
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+  }
+  .device::before {
+    content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 26px; background: #000; border-radius: 20px;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+  /* Sections */
+  section { padding: 100px 24px; }
+  .section-title { font-size: clamp(32px, 5vw, 56px); font-weight: 700; text-align: center; letter-spacing: -.01em; }
+  .section-sub { font-size: 21px; color: var(--gray); text-align: center; margin-top: 12px; }
+
+  .features {
+    max-width: 1080px; margin: 64px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+  }
+  .card {
+    border-radius: 28px; padding: 40px;
+    background: #161617;
+    transition: transform .4s ease, background .4s;
+  }
+  .card:hover { transform: translateY(-6px); background: #1d1d1f; }
+  .card h3 { font-size: 28px; margin: 18px 0 10px; }
+  .card p { color: var(--gray); font-size: 17px; line-height: 1.5; }
+  .card .icon { font-size: 40px; }
+
+  /* Light section */
+  .light { background: var(--bg-light); color: var(--text-dark); }
+  .light .section-sub { color: #6e6e73; }
+  .light .card { background: #fff; }
+  .light .card:hover { background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+
+  .specs {
+    max-width: 720px; margin: 56px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 40px; text-align: center;
+  }
+  .spec b { display: block; font-size: 40px; font-weight: 700; }
+  .spec span { color: var(--gray); font-size: 15px; }
+
+  /* CTA */
+  .cta { text-align: center; padding: 140px 24px; }
+  .btn {
+    display: inline-block; margin-top: 32px;
+    padding: 14px 32px; border-radius: 980px;
+    background: var(--blue); color: #fff; text-decoration: none; font-size: 17px;
+    transition: background .3s;
+  }
+  .btn:hover { background: #0077ed; }
+
+  footer {
+    border-top: 1px solid #333; padding: 32px 24px;
+    color: var(--gray); font-size: 13px; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"></a>
+  <a href="#">Mac</a><a href="#">iPad</a><a href="#">iPhone</a><a href="#">Watch</a><a href="#">AirPods</a><a href="#">TV</a>
+</nav>
+
+<header class="hero">
+  <h1>iPhone 17 Pro</h1>
+  <p>Невероятно мощный. Невероятно тонкий.</p>
+  <p class="price">от 109 990 ₽ или 4 583 ₽/мес.</p>
+  <div class="links">
+    <a href="#">Подробнее &rsaquo;</a>
+    <a href="#">Купить &rsaquo;</a>
+  </div>
+  <div class="device"></div>
+</header>
+
+<section>
+  <h2 class="section-title">Так чего ты ждёшь?</h2>
+  <p class="section-sub">Всё, что вы хотели. И даже больше.</p>
+  <div class="features">
+    <div class="card">
+      <div class="icon">&#9889;</div>
+      <h3>Чип A19 Pro</h3>
+      <p>Самый быстрый чип в истории смартфонов. Производительность выросла на 40%.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128247;</div>
+      <h3>Камера 48 Мп</h3>
+      <p>Новый сенсор и режим Night Mode нового поколения для идеальных снимков в темноте.</p>
+    </div>
+    <div class="card">
+      <div class="icon">&#128267;</div>
+      <h3>До 2 дней работы</h3>
+      <p>Революционная батарея и быстрая зарядка 65 Вт — до 60% за 20 минут.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <h2 class="section-title">Титан. Неразрушим.</h2>
+  <p class="section-sub">Корпус из авиационного титана и матовое стекло.</p>
+  <div class="specs">
+    <div class="spec"><b>6.9&quot;</b><span>Super Retina XDR</span></div>
+    <div class="spec"><b>199 г</b><span>лёгкий корпус</span></div>
+    <div class="spec"><b>IP68</b><span>защита от воды</span></div>
+    <div class="spec"><b>1 Тб</b><span>памяти</span></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 class="section-title">Готовы обновиться?</h2>
+  <p class="section-sub">Trade-in вашего старого устройства — скидка до 40 000 ₽.</p>
+  <a class="btn" href="#">Купить сейчас</a>
+</section>
+
+<footer>
+  Copyright © 2026 Aura Inc. Все права защищены. Демо-сайт в стиле Apple.
+</footer>
+
+</body>
+</html>
